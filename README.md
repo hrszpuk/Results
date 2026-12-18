@@ -200,4 +200,3 @@ Results were gathered from all subsystems through the CAN Bus.
 These results were stored on an SD Card on the OBDH/TTC (Master) board.
 After the flight, the SD card was taken and data was copied on the ground support laptop.
 
-All data analysis was handled by Remy, including the conclusions drawn from the data.
