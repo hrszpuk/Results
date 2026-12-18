@@ -1,0 +1,317 @@
+file,column,unit,description,source
+flight/power_eps.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/power_eps.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/power_eps.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/power_eps.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/power_eps.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/power_eps.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/power_eps.csv,eps_bus_current_ma,mA,Total bus current through the EPS shunt,EPS EPS_STATUS.current_ma
+flight/power_eps.csv,eps_shunt_voltage_mv,mV,Voltage across the current shunt,EPS EPS_STATUS.shunt_mv
+flight/power_eps.csv,eps_board_temp_c,degC,EPS board thermistor,EPS EPS_STATUS.temp_c
+flight/power_eps.csv,eps_state,,EPS node state (INIT/SAFE/ACTIVE/SLEEP),EPS HEARTBEAT.state
+flight/power_eps.csv,eps_uptime_s,s,EPS node uptime; a drop means the node rebooted,EPS HEARTBEAT.uptime_s
+flight/instrumentation.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/instrumentation.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/instrumentation.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/instrumentation.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/instrumentation.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/instrumentation.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/instrumentation.csv,pressure_mbar,mbar,Vessel pressure (barometer),INSTRUMENTATION PRESSURE.pressure_mbar
+flight/instrumentation.csv,sht_temp_c,degC,Temperature at the humidity sensor (SHT),INSTRUMENTATION HUMIDITY.temp_c
+flight/instrumentation.csv,sht_rh_pct,%RH,Relative humidity (SHT),INSTRUMENTATION HUMIDITY.rh_pct
+flight/instrumentation.csv,gas_co2_ppm,ppm,CO2 from the gas sensor (read 0 throughout the flight),INSTRUMENTATION GAS.co2_ppm
+flight/instrumentation.csv,gas_temp_c,degC,Temperature at the gas sensor,INSTRUMENTATION GAS.temp_c
+flight/instrumentation.csv,gas_rh_pct,%RH,Relative humidity at the gas sensor,INSTRUMENTATION GAS.rh_pct
+flight/instrumentation.csv,instr_board_temp_c,degC,Instrumentation board temperature,INSTRUMENTATION SENSORS.board_temp_c
+flight/instrumentation.csv,sensors_present,,"Sensors answering, from the SENSORS present mask (BARO, SHT, GAS, IMU, ADC)",INSTRUMENTATION SENSORS.present
+flight/instrumentation.csv,present_baro,0/1,1 if the BARO sensor answered,INSTRUMENTATION SENSORS.present
+flight/instrumentation.csv,present_sht,0/1,1 if the SHT sensor answered,INSTRUMENTATION SENSORS.present
+flight/instrumentation.csv,present_gas,0/1,1 if the GAS sensor answered,INSTRUMENTATION SENSORS.present
+flight/instrumentation.csv,present_imu,0/1,1 if the IMU sensor answered,INSTRUMENTATION SENSORS.present
+flight/instrumentation.csv,present_adc,0/1,1 if the ADC sensor answered,INSTRUMENTATION SENSORS.present
+flight/instrumentation.csv,(omitted),,"No valid reading at any time, so left out: accel_x_mm_s2, accel_y_mm_s2, accel_z_mm_s2, adc_ch0_mv, adc_ch1_mv, adc_ch2_mv, adc_ch3_mv",
+flight/thermal.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/thermal.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/thermal.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/thermal.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/thermal.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/thermal.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/thermal.csv,flask1_temp_c,degC,Flask 1: temperature Thermals controls on,THERMAL ZONE[0].temp_c
+flight/thermal.csv,flask1_setpoint_c,degC,Flask 1: target,THERMAL ZONE[0].setpoint_c
+flight/thermal.csv,flask1_error_c,degC,Flask 1: temperature minus target,THERMAL ZONE[0].error_c
+flight/thermal.csv,flask1_heater_pct,%,Flask 1: heater duty,THERMAL HEATERS.flask1_pct
+flight/thermal.csv,flask2_temp_c,degC,Flask 2: temperature Thermals controls on,THERMAL ZONE[1].temp_c
+flight/thermal.csv,flask2_setpoint_c,degC,Flask 2: target,THERMAL ZONE[1].setpoint_c
+flight/thermal.csv,flask2_error_c,degC,Flask 2: temperature minus target,THERMAL ZONE[1].error_c
+flight/thermal.csv,flask2_heater_pct,%,Flask 2: heater duty,THERMAL HEATERS.flask2_pct
+flight/thermal.csv,flask3_temp_c,degC,Flask 3: temperature Thermals controls on,THERMAL ZONE[2].temp_c
+flight/thermal.csv,flask3_setpoint_c,degC,Flask 3: target,THERMAL ZONE[2].setpoint_c
+flight/thermal.csv,flask3_error_c,degC,Flask 3: temperature minus target,THERMAL ZONE[2].error_c
+flight/thermal.csv,flask3_heater_pct,%,Flask 3: heater duty,THERMAL HEATERS.flask3_pct
+flight/thermal.csv,flask4_temp_c,degC,Flask 4: temperature Thermals controls on,THERMAL ZONE[3].temp_c
+flight/thermal.csv,flask4_setpoint_c,degC,Flask 4: target,THERMAL ZONE[3].setpoint_c
+flight/thermal.csv,flask4_error_c,degC,Flask 4: temperature minus target,THERMAL ZONE[3].error_c
+flight/thermal.csv,flask4_heater_pct,%,Flask 4: heater duty,THERMAL HEATERS.flask4_pct
+flight/thermal.csv,flask5_temp_c,degC,Flask 5: temperature Thermals controls on,THERMAL ZONE[4].temp_c
+flight/thermal.csv,flask5_setpoint_c,degC,Flask 5: target,THERMAL ZONE[4].setpoint_c
+flight/thermal.csv,flask5_error_c,degC,Flask 5: temperature minus target,THERMAL ZONE[4].error_c
+flight/thermal.csv,flask5_heater_pct,%,Flask 5: heater duty,THERMAL HEATERS.flask5_pct
+flight/thermal.csv,flask6_temp_c,degC,Flask 6: temperature Thermals controls on,THERMAL ZONE[5].temp_c
+flight/thermal.csv,flask6_setpoint_c,degC,Flask 6: target,THERMAL ZONE[5].setpoint_c
+flight/thermal.csv,flask6_error_c,degC,Flask 6: temperature minus target,THERMAL ZONE[5].error_c
+flight/thermal.csv,flask6_heater_pct,%,Flask 6: heater duty,THERMAL HEATERS.flask6_pct
+flight/thermal.csv,ambient_temp_c,degC,Ambient: temperature Thermals controls on,THERMAL ZONE[6].temp_c
+flight/thermal.csv,ambient_setpoint_c,degC,Ambient: target,THERMAL ZONE[6].setpoint_c
+flight/thermal.csv,ambient_error_c,degC,Ambient: temperature minus target,THERMAL ZONE[6].error_c
+flight/thermal.csv,ambient_heater_pct,%,Ambient: heater duty,THERMAL HEATERS.ambient_pct
+flight/thermal.csv,flask_mean_c,degC,Mean of the flask temperatures,THERMAL THERM_SUMMARY.flask_mean_c
+flight/thermal.csv,ambient_mean_c,degC,Ambient (mean of the board thermistors in use),THERMAL THERM_SUMMARY.ambient_c
+flight/thermal.csv,flask1_no_reading,0/1,Flask 1: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 0
+flight/thermal.csv,flask2_no_reading,0/1,Flask 2: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 1
+flight/thermal.csv,flask3_no_reading,0/1,Flask 3: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 2
+flight/thermal.csv,flask4_no_reading,0/1,Flask 4: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 3
+flight/thermal.csv,flask5_no_reading,0/1,Flask 5: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 4
+flight/thermal.csv,flask6_no_reading,0/1,Flask 6: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 5
+flight/thermal.csv,ambient_no_reading,0/1,Ambient: no reading flag,THERMAL THERM_SUMMARY.sensor_faults bit 6
+flight/thermal.csv,flask1_overtemp,0/1,Flask 1: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 0
+flight/thermal.csv,flask2_overtemp,0/1,Flask 2: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 1
+flight/thermal.csv,flask3_overtemp,0/1,Flask 3: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 2
+flight/thermal.csv,flask4_overtemp,0/1,Flask 4: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 3
+flight/thermal.csv,flask5_overtemp,0/1,Flask 5: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 4
+flight/thermal.csv,flask6_overtemp,0/1,Flask 6: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 5
+flight/thermal.csv,ambient_overtemp,0/1,Ambient: overtemp flag,THERMAL THERM_SUMMARY.overtemp bit 6
+flight/thermal.csv,flask1_manual_override,0/1,Flask 1: manual override flag,THERMAL THERM_SUMMARY.overrides bit 0
+flight/thermal.csv,flask2_manual_override,0/1,Flask 2: manual override flag,THERMAL THERM_SUMMARY.overrides bit 1
+flight/thermal.csv,flask3_manual_override,0/1,Flask 3: manual override flag,THERMAL THERM_SUMMARY.overrides bit 2
+flight/thermal.csv,flask4_manual_override,0/1,Flask 4: manual override flag,THERMAL THERM_SUMMARY.overrides bit 3
+flight/thermal.csv,flask5_manual_override,0/1,Flask 5: manual override flag,THERMAL THERM_SUMMARY.overrides bit 4
+flight/thermal.csv,flask6_manual_override,0/1,Flask 6: manual override flag,THERMAL THERM_SUMMARY.overrides bit 5
+flight/thermal.csv,ambient_manual_override,0/1,Ambient: manual override flag,THERMAL THERM_SUMMARY.overrides bit 6
+flight/thermal.csv,ambient_sources,,Board thermistors averaged into ambient,THERMAL THERM_SUMMARY.amb_sources
+flight/thermal.csv,ambient_decision_temp_c,degC,Temperature the ambient-heater decision used,THERMAL AMBIENT.temp_c
+flight/thermal.csv,ambient_decision_duty_pct,%,Ambient heater duty Thermals asked for,THERMAL AMBIENT.duty_pct
+flight/thermal.csv,flask4_mech_thermistor_c,degC,"Flask 4: second thermistor, read by the Mechanisms board",MECHANISMS MECH_TEMPS.flask4_c
+flight/thermal.csv,flask5_mech_thermistor_c,degC,"Flask 5: second thermistor, read by the Mechanisms board",MECHANISMS MECH_TEMPS.flask5_c
+flight/thermal.csv,flask6_mech_thermistor_c,degC,"Flask 6: second thermistor, read by the Mechanisms board",MECHANISMS MECH_TEMPS.flask6_c
+flight/thermal.csv,eps_board_temp_c,degC,EPS board thermistor,EPS EPS_STATUS.temp_c
+flight/thermal.csv,instr_board_temp_c,degC,Instrumentation board,INSTRUMENTATION SENSORS.board_temp_c
+flight/thermal.csv,master_chip_temp_c,degC,Master ESP32 die temperature,MASTER MASTER_STATUS.chip_temp_c
+flight/thermal.csv,mech_ambient_heater_pct,%,Ambient heater duty actually driven by the Mechanisms board,MECHANISMS MECH_HEATERS.duty_pct
+flight/thermal.csv,(omitted),,"No valid reading at any time, so left out: mech_board_temp_c",
+flight/mechanisms_iris.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/mechanisms_iris.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/mechanisms_iris.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/mechanisms_iris.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/mechanisms_iris.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/mechanisms_iris.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/mechanisms_iris.csv,iris_state,,Iris state machine: IDLE / OPENING / CLOSING / DWELL (commanded state; there is no position feedback),MECHANISMS IRIS.state
+flight/mechanisms_iris.csv,iris_position_steps,steps,Step count the firmware believes it is at; -1 = unknown (no full open/close since boot),MECHANISMS IRIS.position_steps
+flight/mechanisms_iris.csv,iris_cycles,,Open-dwell-close cycles completed since boot,MECHANISMS IRIS.cycles
+flight/mechanisms_iris.csv,iris_faults,bitmask,Iris faults (bit0 POSITION_LOST),MECHANISMS IRIS.faults
+flight/mechanisms_iris.csv,flask4_thermistor_c,degC,Flask 4 thermistor on this board,MECHANISMS MECH_TEMPS.flask4_c
+flight/mechanisms_iris.csv,flask5_thermistor_c,degC,Flask 5 thermistor on this board,MECHANISMS MECH_TEMPS.flask5_c
+flight/mechanisms_iris.csv,flask6_thermistor_c,degC,Flask 6 thermistor on this board,MECHANISMS MECH_TEMPS.flask6_c
+flight/mechanisms_iris.csv,ambient_heater_pct,%,Ambient heater duty this board drives (follows Thermals),MECHANISMS MECH_HEATERS.duty_pct
+flight/mechanisms_iris.csv,ambient_heater_state,,Why the ambient heaters are doing what they are,MECHANISMS MECH_HEATERS.state
+flight/mechanisms_iris.csv,ambient_heater_gates,,Heater gate pins configured in firmware,MECHANISMS MECH_HEATERS.gates
+flight/mechanisms_iris.csv,mech_state,,Mechanisms node state,MECHANISMS HEARTBEAT.state
+flight/mechanisms_iris.csv,(omitted),,"No valid reading at any time, so left out: mech_board_temp_c",
+flight/photonics.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/photonics.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/photonics.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/photonics.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/photonics.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/photonics.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/photonics.csv,pd_mean_mv,mV,Mean over all answering photodiodes,PHOTONICS PHOT_SUMMARY.mean_mv
+flight/photonics.csv,pd_active,,Photodiodes giving a reading,PHOTONICS PHOT_SUMMARY.active
+flight/photonics.csv,pd_saturated,,Photodiodes at the top of their range,PHOTONICS PHOT_SUMMARY.saturated
+flight/photonics.csv,faults,,Fault count/mask from the node,PHOTONICS PHOT_SUMMARY.faults
+flight/photonics.csv,sensors_not_answering,,Which of UV 1-2 / Flask 1-6 boards were not answering,PHOTONICS PHOT_SUMMARY.present
+flight/photonics.csv,uv1_lux,lux,UV sensor 1: visible illuminance,PHOTONICS UV0.lux
+flight/photonics.csv,uv1_uvi,UV index,UV sensor 1: UV index,PHOTONICS UV0.uvi
+flight/photonics.csv,uv2_lux,lux,UV sensor 2: visible illuminance,PHOTONICS UV1.lux
+flight/photonics.csv,uv2_uvi,UV index,UV sensor 2: UV index,PHOTONICS UV1.uvi
+flight/photonics.csv,uv_exposure_elapsed_s,s,Time into a commanded UV exposure,PHOTONICS UV_STATUS.elapsed_s
+flight/photonics.csv,uv_exposure_dose,UVI s,Integrated UV dose this exposure,PHOTONICS UV_STATUS.dose
+flight/photonics.csv,flask1_pd1_mv,mV,"Flask 1, photodiode 1 (bioluminescence signal)",PHOTONICS FLASK0.pd0_mv
+flight/photonics.csv,flask1_pd2_mv,mV,"Flask 1, photodiode 2 (bioluminescence signal)",PHOTONICS FLASK0.pd1_mv
+flight/photonics.csv,flask1_pd3_mv,mV,"Flask 1, photodiode 3 (bioluminescence signal)",PHOTONICS FLASK0.pd2_mv
+flight/photonics.csv,flask1_pd4_mv,mV,"Flask 1, photodiode 4 (bioluminescence signal)",PHOTONICS FLASK0.pd3_mv
+flight/photonics.csv,flask2_pd1_mv,mV,"Flask 2, photodiode 1 (bioluminescence signal)",PHOTONICS FLASK1.pd0_mv
+flight/photonics.csv,flask2_pd2_mv,mV,"Flask 2, photodiode 2 (bioluminescence signal)",PHOTONICS FLASK1.pd1_mv
+flight/photonics.csv,flask2_pd3_mv,mV,"Flask 2, photodiode 3 (bioluminescence signal)",PHOTONICS FLASK1.pd2_mv
+flight/photonics.csv,flask2_pd4_mv,mV,"Flask 2, photodiode 4 (bioluminescence signal)",PHOTONICS FLASK1.pd3_mv
+flight/photonics.csv,flask3_pd1_mv,mV,"Flask 3, photodiode 1 (bioluminescence signal)",PHOTONICS FLASK2.pd0_mv
+flight/photonics.csv,flask3_pd2_mv,mV,"Flask 3, photodiode 2 (bioluminescence signal)",PHOTONICS FLASK2.pd1_mv
+flight/photonics.csv,flask3_pd3_mv,mV,"Flask 3, photodiode 3 (bioluminescence signal)",PHOTONICS FLASK2.pd2_mv
+flight/photonics.csv,flask3_pd4_mv,mV,"Flask 3, photodiode 4 (bioluminescence signal)",PHOTONICS FLASK2.pd3_mv
+flight/photonics.csv,flask4_pd1_mv,mV,"Flask 4, photodiode 1 (bioluminescence signal)",PHOTONICS FLASK3.pd0_mv
+flight/photonics.csv,flask4_pd2_mv,mV,"Flask 4, photodiode 2 (bioluminescence signal)",PHOTONICS FLASK3.pd1_mv
+flight/photonics.csv,flask4_pd3_mv,mV,"Flask 4, photodiode 3 (bioluminescence signal)",PHOTONICS FLASK3.pd2_mv
+flight/photonics.csv,flask4_pd4_mv,mV,"Flask 4, photodiode 4 (bioluminescence signal)",PHOTONICS FLASK3.pd3_mv
+flight/photonics.csv,flask5_pd1_mv,mV,"Flask 5, photodiode 1 (bioluminescence signal)",PHOTONICS FLASK4.pd0_mv
+flight/photonics.csv,flask5_pd2_mv,mV,"Flask 5, photodiode 2 (bioluminescence signal)",PHOTONICS FLASK4.pd1_mv
+flight/photonics.csv,flask5_pd3_mv,mV,"Flask 5, photodiode 3 (bioluminescence signal)",PHOTONICS FLASK4.pd2_mv
+flight/photonics.csv,flask5_pd4_mv,mV,"Flask 5, photodiode 4 (bioluminescence signal)",PHOTONICS FLASK4.pd3_mv
+flight/photonics.csv,flask6_pd1_mv,mV,"Flask 6, photodiode 1 (bioluminescence signal)",PHOTONICS FLASK5.pd0_mv
+flight/photonics.csv,flask6_pd2_mv,mV,"Flask 6, photodiode 2 (bioluminescence signal)",PHOTONICS FLASK5.pd1_mv
+flight/photonics.csv,flask6_pd3_mv,mV,"Flask 6, photodiode 3 (bioluminescence signal)",PHOTONICS FLASK5.pd2_mv
+flight/photonics.csv,flask6_pd4_mv,mV,"Flask 6, photodiode 4 (bioluminescence signal)",PHOTONICS FLASK5.pd3_mv
+flight/photonics.csv,phot_state,,Photonics node state,PHOTONICS HEARTBEAT.state
+flight/biology_flasks.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/biology_flasks.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/biology_flasks.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/biology_flasks.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/biology_flasks.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/biology_flasks.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/biology_flasks.csv,flask1_temp_c,degC,Flask 1 temperature (Thermals' sensor),THERMAL ZONE[0].temp_c
+flight/biology_flasks.csv,flask1_target_c,degC,Flask 1 temperature target,THERMAL ZONE[0].setpoint_c
+flight/biology_flasks.csv,flask1_heater_pct,%,Flask 1 heater duty,THERMAL HEATERS.flask1_pct
+flight/biology_flasks.csv,flask1_pd1_mv,mV,Flask 1 photodiode 1 (bioluminescence),PHOTONICS FLASK0.pd0_mv
+flight/biology_flasks.csv,flask1_pd2_mv,mV,Flask 1 photodiode 2 (bioluminescence),PHOTONICS FLASK0.pd1_mv
+flight/biology_flasks.csv,flask1_pd3_mv,mV,Flask 1 photodiode 3 (bioluminescence),PHOTONICS FLASK0.pd2_mv
+flight/biology_flasks.csv,flask1_pd4_mv,mV,Flask 1 photodiode 4 (bioluminescence),PHOTONICS FLASK0.pd3_mv
+flight/biology_flasks.csv,flask2_temp_c,degC,Flask 2 temperature (Thermals' sensor),THERMAL ZONE[1].temp_c
+flight/biology_flasks.csv,flask2_target_c,degC,Flask 2 temperature target,THERMAL ZONE[1].setpoint_c
+flight/biology_flasks.csv,flask2_heater_pct,%,Flask 2 heater duty,THERMAL HEATERS.flask2_pct
+flight/biology_flasks.csv,flask2_pd1_mv,mV,Flask 2 photodiode 1 (bioluminescence),PHOTONICS FLASK1.pd0_mv
+flight/biology_flasks.csv,flask2_pd2_mv,mV,Flask 2 photodiode 2 (bioluminescence),PHOTONICS FLASK1.pd1_mv
+flight/biology_flasks.csv,flask2_pd3_mv,mV,Flask 2 photodiode 3 (bioluminescence),PHOTONICS FLASK1.pd2_mv
+flight/biology_flasks.csv,flask2_pd4_mv,mV,Flask 2 photodiode 4 (bioluminescence),PHOTONICS FLASK1.pd3_mv
+flight/biology_flasks.csv,flask3_temp_c,degC,Flask 3 temperature (Thermals' sensor),THERMAL ZONE[2].temp_c
+flight/biology_flasks.csv,flask3_target_c,degC,Flask 3 temperature target,THERMAL ZONE[2].setpoint_c
+flight/biology_flasks.csv,flask3_heater_pct,%,Flask 3 heater duty,THERMAL HEATERS.flask3_pct
+flight/biology_flasks.csv,flask3_pd1_mv,mV,Flask 3 photodiode 1 (bioluminescence),PHOTONICS FLASK2.pd0_mv
+flight/biology_flasks.csv,flask3_pd2_mv,mV,Flask 3 photodiode 2 (bioluminescence),PHOTONICS FLASK2.pd1_mv
+flight/biology_flasks.csv,flask3_pd3_mv,mV,Flask 3 photodiode 3 (bioluminescence),PHOTONICS FLASK2.pd2_mv
+flight/biology_flasks.csv,flask3_pd4_mv,mV,Flask 3 photodiode 4 (bioluminescence),PHOTONICS FLASK2.pd3_mv
+flight/biology_flasks.csv,flask4_temp_c,degC,Flask 4 temperature (Thermals' sensor),THERMAL ZONE[3].temp_c
+flight/biology_flasks.csv,flask4_temp2_c,degC,Flask 4 second thermistor (Mechanisms board),MECHANISMS MECH_TEMPS.flask4_c
+flight/biology_flasks.csv,flask4_target_c,degC,Flask 4 temperature target,THERMAL ZONE[3].setpoint_c
+flight/biology_flasks.csv,flask4_heater_pct,%,Flask 4 heater duty,THERMAL HEATERS.flask4_pct
+flight/biology_flasks.csv,flask4_pd1_mv,mV,Flask 4 photodiode 1 (bioluminescence),PHOTONICS FLASK3.pd0_mv
+flight/biology_flasks.csv,flask4_pd2_mv,mV,Flask 4 photodiode 2 (bioluminescence),PHOTONICS FLASK3.pd1_mv
+flight/biology_flasks.csv,flask4_pd3_mv,mV,Flask 4 photodiode 3 (bioluminescence),PHOTONICS FLASK3.pd2_mv
+flight/biology_flasks.csv,flask4_pd4_mv,mV,Flask 4 photodiode 4 (bioluminescence),PHOTONICS FLASK3.pd3_mv
+flight/biology_flasks.csv,flask5_temp_c,degC,Flask 5 temperature (Thermals' sensor),THERMAL ZONE[4].temp_c
+flight/biology_flasks.csv,flask5_temp2_c,degC,Flask 5 second thermistor (Mechanisms board),MECHANISMS MECH_TEMPS.flask5_c
+flight/biology_flasks.csv,flask5_target_c,degC,Flask 5 temperature target,THERMAL ZONE[4].setpoint_c
+flight/biology_flasks.csv,flask5_heater_pct,%,Flask 5 heater duty,THERMAL HEATERS.flask5_pct
+flight/biology_flasks.csv,flask5_pd1_mv,mV,Flask 5 photodiode 1 (bioluminescence),PHOTONICS FLASK4.pd0_mv
+flight/biology_flasks.csv,flask5_pd2_mv,mV,Flask 5 photodiode 2 (bioluminescence),PHOTONICS FLASK4.pd1_mv
+flight/biology_flasks.csv,flask5_pd3_mv,mV,Flask 5 photodiode 3 (bioluminescence),PHOTONICS FLASK4.pd2_mv
+flight/biology_flasks.csv,flask5_pd4_mv,mV,Flask 5 photodiode 4 (bioluminescence),PHOTONICS FLASK4.pd3_mv
+flight/biology_flasks.csv,flask6_temp_c,degC,Flask 6 temperature (Thermals' sensor),THERMAL ZONE[5].temp_c
+flight/biology_flasks.csv,flask6_temp2_c,degC,Flask 6 second thermistor (Mechanisms board),MECHANISMS MECH_TEMPS.flask6_c
+flight/biology_flasks.csv,flask6_target_c,degC,Flask 6 temperature target,THERMAL ZONE[5].setpoint_c
+flight/biology_flasks.csv,flask6_heater_pct,%,Flask 6 heater duty,THERMAL HEATERS.flask6_pct
+flight/biology_flasks.csv,flask6_pd1_mv,mV,Flask 6 photodiode 1 (bioluminescence),PHOTONICS FLASK5.pd0_mv
+flight/biology_flasks.csv,flask6_pd2_mv,mV,Flask 6 photodiode 2 (bioluminescence),PHOTONICS FLASK5.pd1_mv
+flight/biology_flasks.csv,flask6_pd3_mv,mV,Flask 6 photodiode 3 (bioluminescence),PHOTONICS FLASK5.pd2_mv
+flight/biology_flasks.csv,flask6_pd4_mv,mV,Flask 6 photodiode 4 (bioluminescence),PHOTONICS FLASK5.pd3_mv
+flight/biology_flasks.csv,vessel_rh_pct,%RH,Vessel relative humidity (SHT),INSTRUMENTATION HUMIDITY.rh_pct
+flight/biology_flasks.csv,vessel_air_temp_c,degC,Air temperature at the humidity sensor,INSTRUMENTATION HUMIDITY.temp_c
+flight/biology_flasks.csv,vessel_co2_ppm,ppm,CO2 (gas sensor read 0 throughout - treat as not working),INSTRUMENTATION GAS.co2_ppm
+flight/biology_flasks.csv,ambient_mean_c,degC,Ambient inside the structure (board thermistors),THERMAL THERM_SUMMARY.ambient_c
+flight/biology_flasks.csv,uv1_lux,lux,UV sensor 1: visible illuminance,PHOTONICS UV0.lux
+flight/biology_flasks.csv,uv1_uvi,UV index,UV sensor 1: UV index,PHOTONICS UV0.uvi
+flight/biology_flasks.csv,uv2_lux,lux,UV sensor 2: visible illuminance,PHOTONICS UV1.lux
+flight/biology_flasks.csv,uv2_uvi,UV index,UV sensor 2: UV index,PHOTONICS UV1.uvi
+flight/biology_flasks.csv,iris_state,,"Iris shutter state machine (commanded, no position feedback)",MECHANISMS IRIS.state
+flight/obdh_ttc.csv,t_utc,,"Start of the one-second bin, UTC (ISO 8601)",on-board clock anchored to ground (helia/anchor.py)
+flight/obdh_ttc.csv,t_local,,"Same instant in Swedish local time, CEST (UTC+2)",
+flight/obdh_ttc.csv,t_since_launch_s,s,Seconds since launch (first second of ASCENT); negative before launch. Flight only,derived from vessel pressure
+flight/obdh_ttc.csv,run,,On-board run (one Master boot); a change of run is a Master power cycle,runs.csv
+flight/obdh_ttc.csv,flight_segment,,"GROUND / ASCENT / FLOAT / DESCENT, from the rate of change of vessel pressure (no altitude is derived)",helia/profile.py
+flight/obdh_ttc.csv,vessel_pressure_mbar,mbar,"Vessel pressure in that second, for context",INSTRUMENTATION PRESSURE
+flight/obdh_ttc.csv,master_uptime_s,s,MASTER uptime; a drop means a reboot,MASTER HEARTBEAT.uptime_s
+flight/obdh_ttc.csv,master_uplink_cmds,,Ground commands Master has handled since boot (running count),MASTER MASTER_STATUS.uplink_cmds
+flight/obdh_ttc.csv,master_chip_temp_c,degC,Master ESP32 die temperature,MASTER MASTER_STATUS.chip_temp_c
+flight/obdh_ttc.csv,master_dl_drops,,Downlink frames Master had to drop,MASTER MASTER_STATUS.dl_drops
+flight/obdh_ttc.csv,flight_phase,,Flight phase as set from the ground (reset to TESTING by every Master boot - not where the gondola was),MASTER FLIGHT.phase
+flight/obdh_ttc.csv,phase_time_s,s,Time in the current flight phase,MASTER FLIGHT.phase_time_s
+flight/obdh_ttc.csv,alive_mask,hex,Nodes Master currently hears (bit n = namespace n),MASTER FLIGHT.alive_mask
+flight/obdh_ttc.csv,alive_mech,0/1,1 if Master hears MECHANISMS,MASTER FLIGHT.alive_mask bit 3
+flight/obdh_ttc.csv,alive_phot,0/1,1 if Master hears PHOTONICS,MASTER FLIGHT.alive_mask bit 4
+flight/obdh_ttc.csv,alive_instr,0/1,1 if Master hears INSTRUMENTATION,MASTER FLIGHT.alive_mask bit 5
+flight/obdh_ttc.csv,alive_eps,0/1,1 if Master hears EPS,MASTER FLIGHT.alive_mask bit 6
+flight/obdh_ttc.csv,alive_therm,0/1,1 if Master hears THERMAL,MASTER FLIGHT.alive_mask bit 7
+flight/obdh_ttc.csv,master_state,,MASTER node state (INIT/SAFE/ACTIVE/SLEEP),MASTER HEARTBEAT.state
+flight/obdh_ttc.csv,eps_state,,EPS node state (INIT/SAFE/ACTIVE/SLEEP),EPS HEARTBEAT.state
+flight/obdh_ttc.csv,eps_uptime_s,s,EPS uptime; a drop means a reboot,EPS HEARTBEAT.uptime_s
+flight/obdh_ttc.csv,instr_state,,INSTRUMENTATION node state (INIT/SAFE/ACTIVE/SLEEP),INSTRUMENTATION HEARTBEAT.state
+flight/obdh_ttc.csv,instr_uptime_s,s,INSTRUMENTATION uptime; a drop means a reboot,INSTRUMENTATION HEARTBEAT.uptime_s
+flight/obdh_ttc.csv,phot_state,,PHOTONICS node state (INIT/SAFE/ACTIVE/SLEEP),PHOTONICS HEARTBEAT.state
+flight/obdh_ttc.csv,phot_uptime_s,s,PHOTONICS uptime; a drop means a reboot,PHOTONICS HEARTBEAT.uptime_s
+flight/obdh_ttc.csv,mech_state,,MECHANISMS node state (INIT/SAFE/ACTIVE/SLEEP),MECHANISMS HEARTBEAT.state
+flight/obdh_ttc.csv,mech_uptime_s,s,MECHANISMS uptime; a drop means a reboot,MECHANISMS HEARTBEAT.uptime_s
+flight/obdh_ttc.csv,therm_state,,THERMAL node state (INIT/SAFE/ACTIVE/SLEEP),THERMAL HEARTBEAT.state
+flight/obdh_ttc.csv,therm_uptime_s,s,THERMAL uptime; a drop means a reboot,THERMAL HEARTBEAT.uptime_s
+flight/obdh_ttc.csv,eps_last_reset,,EPS: why it last reset,EPS HEALTH.reset_reason
+flight/obdh_ttc.csv,eps_health_flags,,EPS: health flags,EPS HEALTH.flags
+flight/obdh_ttc.csv,eps_min_heap_kb,KB,EPS: lowest free memory since boot,EPS HEALTH.min_heap_kb
+flight/obdh_ttc.csv,eps_can_tx_err,,EPS: CAN transmit error counter,EPS HEALTH.can_tx_err
+flight/obdh_ttc.csv,eps_can_rx_err,,EPS: CAN receive error counter,EPS HEALTH.can_rx_err
+flight/obdh_ttc.csv,eps_recoveries,,EPS: CAN bus-off recoveries,EPS HEALTH.recoveries
+flight/obdh_ttc.csv,eps_rx_missed,,EPS: CAN frames missed on receive,EPS HEALTH.rx_missed
+flight/obdh_ttc.csv,phot_last_reset,,PHOTONICS: why it last reset,PHOTONICS HEALTH.reset_reason
+flight/obdh_ttc.csv,phot_health_flags,,PHOTONICS: health flags,PHOTONICS HEALTH.flags
+flight/obdh_ttc.csv,phot_min_heap_kb,KB,PHOTONICS: lowest free memory since boot,PHOTONICS HEALTH.min_heap_kb
+flight/obdh_ttc.csv,phot_can_tx_err,,PHOTONICS: CAN transmit error counter,PHOTONICS HEALTH.can_tx_err
+flight/obdh_ttc.csv,phot_can_rx_err,,PHOTONICS: CAN receive error counter,PHOTONICS HEALTH.can_rx_err
+flight/obdh_ttc.csv,phot_recoveries,,PHOTONICS: CAN bus-off recoveries,PHOTONICS HEALTH.recoveries
+flight/obdh_ttc.csv,phot_rx_missed,,PHOTONICS: CAN frames missed on receive,PHOTONICS HEALTH.rx_missed
+flight/obdh_ttc.csv,therm_last_reset,,THERMAL: why it last reset,THERMAL HEALTH.reset_reason
+flight/obdh_ttc.csv,therm_health_flags,,THERMAL: health flags,THERMAL HEALTH.flags
+flight/obdh_ttc.csv,therm_min_heap_kb,KB,THERMAL: lowest free memory since boot,THERMAL HEALTH.min_heap_kb
+flight/obdh_ttc.csv,therm_can_tx_err,,THERMAL: CAN transmit error counter (Thermals has no CAN controller - bridged over I2C - so its CAN counters are not meaningful),THERMAL HEALTH.can_tx_err
+flight/obdh_ttc.csv,therm_can_rx_err,,THERMAL: CAN receive error counter (Thermals has no CAN controller - bridged over I2C - so its CAN counters are not meaningful),THERMAL HEALTH.can_rx_err
+flight/obdh_ttc.csv,therm_recoveries,,THERMAL: CAN bus-off recoveries (Thermals has no CAN controller - bridged over I2C - so its CAN counters are not meaningful),THERMAL HEALTH.recoveries
+flight/obdh_ttc.csv,therm_rx_missed,,THERMAL: CAN frames missed on receive (Thermals has no CAN controller - bridged over I2C - so its CAN counters are not meaningful),THERMAL HEALTH.rx_missed
+flight/events.csv,t_utc,,"When the node raised the event (UTC, ms)",
+flight/events.csv,t_local,,"Same, Swedish local time",
+flight/events.csv,t_since_launch_s,s,Seconds since launch,
+flight/events.csv,run,,On-board run,
+flight/events.csv,node,,Node that raised it,
+flight/events.csv,severity,,DEBUG/INFO/WARN/ERROR/FATAL,
+flight/events.csv,event,,Event name,
+flight/events.csv,detail,,"Decoded argument (zone, temperature, sensors, position)",
+flight/events.csv,code,,Raw event code,
+flight/events.csv,arg,,Raw 32-bit argument,
+flight/events.csv,flight_segment,,Segment at that second,
+flight/events.csv,vessel_pressure_mbar,mbar,Vessel pressure at that second,
+flight/parameters.csv,t_utc,,When the node reported the parameter,
+flight/parameters.csv,node,,Node,
+flight/parameters.csv,param_id,hex,Parameter number,
+flight/parameters.csv,param,,Parameter name (GroundSupportSoftware params.py),
+flight/parameters.csv,value,,Value in real units,
+flight/parameters.csv,unit,,Unit,
+flight/commands.csv,cmd_no,,Running number,
+flight/commands.csv,t_utc,,"When Master put the command on the CAN bus (on-board clock, anchored to UTC). Ground send times were not logged during the flight, so this is the earliest time available",
+flight/commands.csv,t_since_launch_s,s,Seconds since launch,
+flight/commands.csv,run,,On-board run (Master boot),
+flight/commands.csv,s_since_master_boot,s,Seconds since that Master boot; commands seconds after boot are the reconnect sequence,
+flight/commands.csv,target,,Node addressed (BROADCAST = every node),
+flight/commands.csv,command,,Command name,
+flight/commands.csv,seq,,Sequence number Master gave it (restarts at every boot),
+flight/commands.csv,args,,"Arguments, decoded",
+flight/commands.csv,args_hex,hex,"Arguments, raw",
+flight/commands.csv,ack_result,,Node's CAN ACK: OK / REJECTED (reason) / FAILED / BUSY / NO ACK. UNLOCK REJECTED (WRONG_STATE) means it was already unlocked,
+flight/commands.csv,ack_latency_ms,ms,"Command on the bus -> node's ACK, on-board clock (10 ms tick)",
+flight/commands.csv,ack_from,,Broadcasts: nodes that acknowledged,
+flight/commands.csv,ack_latency_last_ms,ms,Broadcasts: latency of the slowest ACK,
+flight/commands.csv,ack_utc,,When the ACK arrived on board,
+flight/commands.csv,effect,,"What the command was meant to change, as later telemetry shows it; blank where there is nothing to look for or it was not seen within 120 s",
+flight/commands.csv,effect_latency_s,s,Command on the bus -> effect first visible in telemetry,
+flight/commands.csv,effect_utc,,When the effect was first visible,
+flight/commands.csv,ground_cmd_seen_utc,,"When the ground station received the downlinked copy of the command (ground laptop clock, corrected to UTC)",
+flight/commands.csv,ground_ack_seen_utc,,When the ground station received the node's ACK,
+flight/commands.csv,ground_cmd_to_ack_s,s,"What the operator experienced: command seen -> ACK seen, both on the ground clock",
+flight/commands.csv,flight_segment,,Segment at that second,
+flight/commands.csv,vessel_pressure_mbar,mbar,Vessel pressure at that second,
+flight/data_gaps.csv,start_utc,,Gap start,
+flight/data_gaps.csv,end_utc,,Gap end,
+flight/data_gaps.csv,seconds,s,Length,
+flight/data_gaps.csv,kind,,"power cycle (no data anywhere) / downlink outage (ground heard nothing, on-board log continued)",
+flight/data_gaps.csv,what_happened,,Plain explanation,
+flight/data_gaps.csv,start_since_launch_s,s,Seconds since launch at the start,

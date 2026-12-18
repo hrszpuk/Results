@@ -1,0 +1,2 @@
+start_utc,start_local,end_utc,seconds,kind,what_happened,flight_segment,vessel_pressure_mbar
+2026-10-17T13:07:35.076Z,2026-10-17T15:07:35.076+02:00,2026-10-17T13:07:40.604Z,5.5,power cycle,nothing received and nothing logged: Master was off or rebooting,,

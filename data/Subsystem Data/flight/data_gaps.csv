@@ -1,0 +1,27 @@
+start_utc,start_local,start_since_launch_s,end_utc,seconds,kind,what_happened,flight_segment,vessel_pressure_mbar
+2026-10-14T11:39:04.502Z,2026-10-14T13:39:04.502+02:00,-6581.5,2026-10-14T11:39:20.588Z,16.1,power cycle,nothing received and nothing logged: Master was off or rebooting,,
+2026-10-14T11:55:39.238Z,2026-10-14T13:55:39.238+02:00,-5586.8,2026-10-14T11:56:32.135Z,52.9,power cycle,no on-board data and no downlink: Master was off or rebooting,GROUND,968.3
+2026-10-14T12:46:43.160Z,2026-10-14T14:46:43.160+02:00,-2522.8,2026-10-14T12:47:00.829Z,17.7,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",GROUND,967.8
+2026-10-14T13:32:00.395Z,2026-10-14T15:32:00.395+02:00,194.4,2026-10-14T13:32:08.782Z,8.4,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,853.0
+2026-10-14T13:33:48.647Z,2026-10-14T15:33:48.647+02:00,302.6,2026-10-14T13:34:44.807Z,56.2,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,803.2
+2026-10-14T13:35:28.734Z,2026-10-14T15:35:28.734+02:00,402.7,2026-10-14T13:35:35.232Z,6.5,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,759.0
+2026-10-14T13:35:35.401Z,2026-10-14T15:35:35.401+02:00,409.4,2026-10-14T13:36:05.007Z,29.6,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,755.9
+2026-10-14T13:36:15.816Z,2026-10-14T15:36:15.816+02:00,449.8,2026-10-14T13:37:28.396Z,72.6,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,739.4
+2026-10-14T13:38:40.713Z,2026-10-14T15:38:40.713+02:00,594.7,2026-10-14T13:39:32.364Z,51.7,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,682.8
+2026-10-14T13:39:42.946Z,2026-10-14T15:39:42.946+02:00,656.9,2026-10-14T13:39:48.638Z,5.7,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,658.6
+2026-10-14T13:39:48.954Z,2026-10-14T15:39:48.954+02:00,663.0,2026-10-14T13:41:27.744Z,98.8,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,656.2
+2026-10-14T13:41:36.521Z,2026-10-14T15:41:36.521+02:00,770.5,2026-10-14T13:41:42.239Z,5.7,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,613.3
+2026-10-14T13:41:42.470Z,2026-10-14T15:41:42.470+02:00,776.5,2026-10-14T13:42:57.686Z,75.2,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,611.0
+2026-10-14T13:44:05.679Z,2026-10-14T15:44:05.679+02:00,919.7,2026-10-14T13:44:10.840Z,5.2,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,556.1
+2026-10-14T13:44:11.156Z,2026-10-14T15:44:11.156+02:00,925.2,2026-10-14T13:44:27.559Z,16.4,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,553.9
+2026-10-14T13:46:22.739Z,2026-10-14T15:46:22.739+02:00,1056.7,2026-10-14T13:46:27.880Z,5.1,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,509.5
+2026-10-14T13:46:28.237Z,2026-10-14T15:46:28.237+02:00,1062.2,2026-10-14T13:47:03.023Z,34.8,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,507.6
+2026-10-14T13:49:20.557Z,2026-10-14T15:49:20.557+02:00,1234.6,2026-10-14T13:49:34.277Z,13.7,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,454.0
+2026-10-14T13:49:54.462Z,2026-10-14T15:49:54.462+02:00,1268.5,2026-10-14T13:49:59.493Z,5.0,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,443.7
+2026-10-14T13:49:59.751Z,2026-10-14T15:49:59.751+02:00,1273.8,2026-10-14T13:50:38.087Z,38.3,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,442.2
+2026-10-14T13:51:22.378Z,2026-10-14T15:51:22.378+02:00,1356.4,2026-10-14T13:56:23.857Z,301.5,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,417.8
+2026-10-14T13:56:31.846Z,2026-10-14T15:56:31.846+02:00,1665.8,2026-10-14T13:57:01.478Z,29.6,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,332.5
+2026-10-14T13:57:53.146Z,2026-10-14T15:57:53.146+02:00,1747.1,2026-10-14T13:58:00.110Z,7.0,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",ASCENT,311.5
+2026-10-14T14:17:02.730Z,2026-10-14T16:17:02.730+02:00,2896.7,2026-10-14T14:17:33.532Z,30.8,power cycle,no on-board data and no downlink: Master was off or rebooting,ASCENT,128.5
+2026-10-14T14:54:52.142Z,2026-10-14T16:54:52.142+02:00,5166.1,2026-10-14T15:10:52.930Z,960.8,downlink outage,"ground station received nothing; the on-board log continued, so the data is in these CSVs",FLOAT,19.6
+2026-10-14T15:13:32.542Z,2026-10-14T17:13:32.542+02:00,6286.5,2026-10-14T15:13:56.505Z,24.0,power cycle,no on-board data and no downlink: Master was off or rebooting,FLOAT,19.1
